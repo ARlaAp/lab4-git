@@ -1,0 +1,38 @@
+@startuml
+class Car {
+  - brand: String
+  - weight: double
+  - driver: Driver
+  - engine: Engine
+  + Car(...)
+  + getBrand(): String
+  + getWeight(): double
+  + getDriver(): Driver
+  + getEngine(): Engine
+  + setDriver(Driver)
+  + setEngine(Engine)
+}
+
+class Driver {
+  - name: String
+  - experience: int
+  + Driver(...)
+  + getName(): String
+  + getExperience(): int
+  + setName(String)
+  + setExperience(int)
+}
+
+class Engine {
+  - power: int
+  - manufacturer: String
+  + Engine(...)
+  + getPower(): int
+  + getManufacturer(): String
+  + setPower(int)
+  + setManufacturer(String)
+}
+
+Car "1" *-- "1" Driver : contains
+Car "1" *-- "1" Engine : contains
+@enduml
